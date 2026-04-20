@@ -1,0 +1,138 @@
+spring:
+  application:
+    name: TestDataDB
+  datasource:
+    url: jdbc:postgresql://урл БД
+    username: testuser
+    password: пароль
+    currentSchema: схема
+  #    driver-class-name: org.postgresql.Driver
+
+  # Отключаем авто-создание таблиц, мы работаем с существующими
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+  jackson:
+    accept-empty-array-as-null-object: false
+    fail-on-empty-beans: false
+
+app:
+  batch-size: 1000 # Сколько записей вставлять за один раз
+  rows-count: 50000 # Сколько всего строк генерировать
+  output-dir: ./output
+server:
+  port: 8900
+
+logging:
+  level:
+    com.TestDataDB.TestDataDB: DEBUG
+    org.springframework.jdbc.core: DEBUG
+
+#Сюда добавить актуальный(находящийся в схеме+таблице) id пользователя, который будет выступать, как
+#отправитель и получатель. Сделано для удобства, чтоб не генерироваться множество пользователей многократно
+#Можно изначально сгенерироваться бизнес-юнит+пользователя и использовать полученный id здесь.
+user.fk.id: "7b44dca5-5c98-4497-b316-0607e5aea810"
+
+unique-prefixes:
+  tracking_number: UVHD-
+  #  UVHD-, PROCS-, PP-, C2C-
+  security_code: SEC-
+  inventory_number: INV-
+
+unique-constant-enums:
+  #  TRACKS
+  reject_reason: SIZE_NOT_FIT,BAD_QUALITY_PRODUCT,WRONG_CONTENT,REJECT_CLIENT,ANOTHER
+  boxtype: BOXES,PACKET,PALLET
+  main_owner_type: SHIPMENT,PACK
+  attachment_type: REJECT_STATEMENT,REJECT_DEFECT
+  owner_system: PROCS,USK
+  document_type: ROUTE
+  #  ,ORDER,PICKING_LIST,CONSOLIDATION_TASK,PACKED,DELIVERED,DELIVERED_BY_COURIER,DELIVERED_RETURN,ACCEPTED,PARTLY_ACCEPTED,EXPIRED,IN_TRANSIT
+  status: CONSOLIDATED
+  type_id: "2e1525e8-c83e-45b0-b8cb-7c1a0ff75c44"
+  status_history_new_status: NEW
+  #  NEW, CONSOLIDATED, PACKED, IN_TRANSIT
+  status_history_initiator_employee_id: "20289476"
+  service_type: RB04
+  consignee_address_id: 5348660212780862
+  consignor_address_id: 0001234567
+  shipment_in_route_history_consignor_id: "7b44dca5-5c98-4497-b316-0607e5aea810"
+  shipment_in_route_history_consignee_id: "7b44dca5-5c98-4497-b316-0607e5aea810"
+  #  ROUTES
+  loading_type: FRONT,SIDE
+  carrier_type: SBT,ANOTHER,TENDER
+  transport_type: DEDICATED,AIR,TRAIN,SEA,COURIER,INDIVIDUAL,INTERREGIONAL
+  route_type: SCHEDULED,UNSCHEDULED
+  tax_type: EXPRESS,NORMAL
+  #  При дублирующих именах колонок в разных таблицах - имя формируется, как <имя_таблицы>+<имя_колонки>
+  routesstatus: DRAFT,PLANNED,CARGO_APPROVED,CARGO_AWAITING_TRANSFER,IN_WORK,FINISHED,DECLINED_BY_LOGIST,DECLINED_BY_PROVIDER
+  source: SBER,AVITO
+  #  routecounterparties_on_points_id: "d693d6e7-3d35-4be9-b01e-fe7887aa1e6d"
+  shipment_in_counterparty_counterparties_on_point_id: "d693d6e7-3d35-4be9-b01e-fe7887aa1e6d"
+
+  #ADDRESSES
+  address_type: FROM,TO,ALL
+  tenant_code: samokat,sberlog,sdek,other,sber,sberGEO
+
+
+# Конфигурация генерации дат
+date-generation:
+  fields:
+    # Дата создания/обновления — обычно в прошлом
+    created:
+      past-days: 10
+      future-days: 0
+      priority: 1
+    creation:
+      past-days: 10
+      future-days: 0
+      priority: 1
+    updated:
+      past-days: 8
+      future-days: 0
+      priority: 2
+    update:
+      past-days: 8
+      future-days: 0
+      priority: 2
+    deleted:
+      past-days: 7
+      future-days: 0
+      priority: 3
+
+    # Плановые даты — обычно в будущем
+    planned:
+      past-days: 0
+      future-days: 5
+      priority: 10
+    plan:
+      past-days: 0
+      future-days: 5
+      priority: 10
+    scheduled:
+      past-days: 0
+      future-days: 5
+      priority: 10
+    expected:
+      past-days: 0
+      future-days: 5
+      priority: 10
+
+    # Даты доставки/завершения — могут быть и в прошлом, и в будущем
+    delivered:
+      past-days: 3
+      future-days: 0
+      priority: 20
+    delivery:
+      past-days: 3
+      future-days: 0
+      priority: 20
+    completed:
+      past-days: 3
+      future-days: 0
+      priority: 20
+    finished:
+      past-days: 3
+      future-days: 0
+      priority: 20
